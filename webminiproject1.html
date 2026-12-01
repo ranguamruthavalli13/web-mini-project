@@ -1,0 +1,543 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Explore Kerala - Tourism Website</title>
+
+<style>
+
+/* GENERAL CSS */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: #f4f9f4;
+    color: #263b30;
+}
+
+/* NAVIGATION BAR */
+.navbar {
+    background-color: #103f35;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.navbar h2 {
+    color: #c7f36b;
+}
+
+.navbar ul {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+}
+
+.navbar a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.navbar a:hover {
+    color: #c7f36b;
+}
+
+/* HERO SECTION */
+.hero {
+    height: 550px;
+    background:
+    linear-gradient(rgba(0,40,25,0.55),
+    rgba(0,40,25,0.55)),
+    url("https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?w=1600")
+    center/cover no-repeat;
+
+    display: flex;
+    align-items: center;
+    padding: 50px 8%;
+    color: white;
+}
+
+.hero-content {
+    max-width: 600px;
+}
+
+.hero h1 {
+    font-size: 55px;
+    margin: 20px 0;
+}
+
+.hero p {
+    font-size: 18px;
+    line-height: 1.7;
+}
+
+.hero .tagline {
+    color: #c7f36b;
+    letter-spacing: 4px;
+    font-weight: bold;
+}
+
+.btn {
+    display: inline-block;
+    background-color: #c7f36b;
+    color: #103f35;
+    padding: 14px 25px;
+    margin-top: 25px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.btn:hover {
+    background-color: white;
+}
+
+/* COMMON SECTIONS */
+section {
+    padding: 65px 8%;
+    text-align: center;
+}
+
+section h2 {
+    color: #155b43;
+    font-size: 32px;
+    margin-bottom: 20px;
+}
+
+.subtitle {
+    margin-bottom: 35px;
+    color: #718177;
+}
+
+/* ABOUT SECTION */
+.about {
+    background-color: #e5f2e6;
+}
+
+.about p {
+    max-width: 750px;
+    margin: auto;
+    line-height: 1.8;
+    font-size: 17px;
+}
+
+/* DESTINATIONS */
+.destinations {
+    background-color: #f4f9f4;
+}
+
+.destination-container {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.place-card {
+    background-color: white;
+    width: 250px;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.12);
+    transition: 0.3s;
+}
+
+.place-card:hover {
+    transform: translateY(-10px);
+}
+
+.place-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+.place-card h3 {
+    color: #155b43;
+    margin: 15px;
+}
+
+.place-card p {
+    padding: 0 15px 20px;
+    line-height: 1.6;
+}
+
+/* TOUR PACKAGES */
+.packages {
+    background-color: #e5f2e6;
+}
+
+.package-container {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.package-card {
+    background-color: white;
+    width: 280px;
+    padding: 30px 20px;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.10);
+    transition: 0.3s;
+}
+
+.package-card:hover {
+    transform: translateY(-8px);
+}
+
+.package-card h3 {
+    color: #155b43;
+    margin: 15px 0;
+}
+
+.package-card h2 {
+    font-size: 20px;
+}
+
+.package-card p {
+    line-height: 1.7;
+}
+
+.featured {
+    border: 3px solid #8abf4b;
+}
+
+.note {
+    margin-top: 25px;
+    font-size: 13px;
+}
+
+/* TRAVEL TIPS */
+.tips {
+    background-color: white;
+}
+
+.tips-container {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.tip {
+    width: 220px;
+    background-color: #e5f2e6;
+    padding: 25px;
+    border-radius: 15px;
+    transition: 0.3s;
+}
+
+.tip:hover {
+    background-color: #c7e5c9;
+}
+
+.tip span {
+    font-size: 35px;
+}
+
+.tip h3 {
+    color: #155b43;
+    margin: 15px 0;
+}
+
+.tip p {
+    line-height: 1.6;
+}
+
+/* CONTACT FORM */
+.contact {
+    background-color: #d9eadc;
+}
+
+.contact form {
+    max-width: 550px;
+    margin: 30px auto;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.contact input,
+.contact textarea {
+    padding: 15px;
+    border: 1px solid #b5cbb9;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+.contact input:focus,
+.contact textarea:focus {
+    outline: 2px solid #155b43;
+}
+
+.contact button {
+    background-color: #155b43;
+    color: white;
+    padding: 15px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.contact button:hover {
+    background-color: #103f35;
+}
+
+/* FOOTER */
+footer {
+    background-color: #103f35;
+    color: white;
+    text-align: center;
+    padding: 30px 15px;
+    line-height: 2;
+}
+
+footer h2 {
+    color: #c7f36b;
+}
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 768px) {
+
+    .navbar {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .navbar ul {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .hero {
+        height: 450px;
+        justify-content: center;
+        text-align: center;
+    }
+
+    .hero h1 {
+        font-size: 36px;
+    }
+
+    section {
+        padding: 45px 5%;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .navbar ul {
+        gap: 12px;
+    }
+
+    .navbar a {
+        font-size: 13px;
+    }
+
+    .hero h1 {
+        font-size: 30px;
+    }
+
+    .place-card,
+    .package-card,
+    .tip {
+        width: 100%;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<header>
+<nav class="navbar">
+    <h2>🌴 Explore Kerala</h2>
+
+    <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#destinations">Destinations</a></li>
+        <li><a href="#packages">Packages</a></li>
+        <li><a href="#tips">Travel Tips</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+</nav>
+</header>
+
+<!-- HERO SECTION -->
+<section class="hero" id="home">
+    <div class="hero-content">
+        <p class="tagline">GOD'S OWN COUNTRY</p>
+
+        <h1>Discover the Magic of Kerala</h1>
+
+        <p>
+            Explore beautiful beaches, green mountains,
+            peaceful backwaters and unforgettable adventures.
+        </p>
+
+        <a href="#destinations" class="btn">Explore Places</a>
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about">
+    <h2>Welcome to Kerala</h2>
+
+    <p>
+        Kerala is a beautiful destination in South India.
+        It is famous for its natural beauty, culture,
+        traditional food and peaceful tourist places.
+        Make your holidays memorable with Explore Kerala!
+    </p>
+</section>
+
+<!-- DESTINATIONS -->
+<section class="destinations" id="destinations">
+
+    <h2>Popular Destinations</h2>
+    <p class="subtitle">Explore the beauty of every corner</p>
+
+    <div class="destination-container">
+
+        <div class="place-card">
+            <img src="https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?w=600" alt="Munnar">
+            <h3>Munnar</h3>
+            <p>Beautiful tea gardens, misty hills and cool weather.</p>
+        </div>
+
+        <div class="place-card">
+            <img src="https://images.unsplash.com/photo-1593693411515-c20261bcad6e?w=600" alt="Alleppey">
+            <h3>Alleppey</h3>
+            <p>Enjoy peaceful backwaters and houseboat journeys.</p>
+        </div>
+
+        <div class="place-card">
+            <img src="https://images.unsplash.com/photo-1511497584788-876760111969?w=600" alt="Wayanad">
+            <h3>Wayanad</h3>
+            <p>Discover waterfalls, forests and amazing nature.</p>
+        </div>
+
+        <div class="place-card">
+            <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=600" alt="Kovalam">
+            <h3>Kovalam</h3>
+            <p>Relax on beautiful beaches and enjoy sunsets.</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- TOUR PACKAGES -->
+<section class="packages" id="packages">
+
+    <h2>Our Tour Packages</h2>
+    <p class="subtitle">Choose your perfect holiday experience</p>
+
+    <div class="package-container">
+
+        <div class="package-card">
+            <h3>🌿 Nature Explorer</h3>
+            <h2>2 Days / 1 Night</h2>
+            <p>Visit Munnar and enjoy tea gardens and hill views.</p>
+            <h3>₹2,499</h3>
+            <a href="#contact" class="btn">Book Now</a>
+        </div>
+
+        <div class="package-card featured">
+            <h3>🚤 Backwater Escape</h3>
+            <h2>3 Days / 2 Nights</h2>
+            <p>Experience Alleppey backwaters and local culture.</p>
+            <h3>₹3,999</h3>
+            <a href="#contact" class="btn">Book Now</a>
+        </div>
+
+        <div class="package-card">
+            <h3>🏝 Beach Adventure</h3>
+            <h2>2 Days / 1 Night</h2>
+            <p>Enjoy Kovalam beaches and beautiful coastal views.</p>
+            <h3>₹2,999</h3>
+            <a href="#contact" class="btn">Book Now</a>
+        </div>
+
+    </div>
+
+    <p class="note">* Sample prices for demonstration.</p>
+</section>
+
+<!-- TRAVEL TIPS -->
+<section class="tips" id="tips">
+
+    <h2>Smart Travel Tips</h2>
+
+    <div class="tips-container">
+
+        <div class="tip">
+            <span>🎒</span>
+            <h3>Pack Smart</h3>
+            <p>Carry comfortable clothes and essential items.</p>
+        </div>
+
+        <div class="tip">
+            <span>🌦️</span>
+            <h3>Check Weather</h3>
+            <p>Check the weather before planning your trip.</p>
+        </div>
+
+        <div class="tip">
+            <span>📸</span>
+            <h3>Capture Memories</h3>
+            <p>Take photographs of beautiful Kerala landscapes.</p>
+        </div>
+
+        <div class="tip">
+            <span>🌱</span>
+            <h3>Keep It Clean</h3>
+            <p>Protect nature and avoid plastic pollution.</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+
+    <h2>Plan Your Kerala Trip</h2>
+    <p>Have questions? Send us your travel enquiry!</p>
+
+    <form>
+        <input type="text" placeholder="Enter Your Name" required>
+        <input type="email" placeholder="Enter Your Email" required>
+        <input type="text" placeholder="Destination You Like">
+        <textarea rows="5" placeholder="Your Message"></textarea>
+        <button type="submit">Send Message</button>
+    </form>
+
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <h2>🌴 Explore Kerala</h2>
+    <p>Discover Nature. Experience Culture. Create Memories.</p>
+    <p>© 2026 Explore Kerala | Designed for College Students</p>
+</footer>
+
+</body>
+</html>
